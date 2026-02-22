@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href={% static 'main/css/main.css' %} rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+     <div class="card">
+        <div class="header">
+            <div class="avatar">
+                <span>✦</span>
+            </div>
+            <h1>Анна Красильникова</h1>
+            <div class="subtitle">UI/UX дизайнер</div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">5+</div>
+                <div class="stat-label">лет опыта</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">50+</div>
+                <div class="stat-label">проектов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">20</div>
+                <div class="stat-label">наград</div>
+            </div>
+        </div>
+        
+        <div class="bio">
+            <p>Создаю красивые и функциональные цифровые продукты, которые нравятся людям. Специализируюсь на веб-дизайне и мобильных интерфейсах. Постоянно учусь новому и следую современным трендам.</p>
+        </div>
+        
+        <div class="skills">
+            <span class="skill-tag">{{title}}</span>
+            {% for i in value %}
+            <span class="skill-tag">{{i}}</span>
+            {% endfor %}
+            <span class="skill-tag">UX исследование</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Adobe XD</span>
+            <span class="skill-tag">Прототипирование</span>
+            <span class="skill-tag">Web дизайн</span>
+        </div>
+        
+        <div class="contact">
+            <a href="#" class="contact-btn">Написать в Telegram</a>
+            <div class="social-links">
+                <a href="{% url 'news' %}" class="social-link">📱</a>
+                <a href="#" class="social-link">💼</a>
+                <a href="#" class="social-link">📧</a>
+                <a href="#" class="social-link">🐦</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

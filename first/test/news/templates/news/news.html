@@ -1,0 +1,247 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости | Свежий взгляд</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link href={% static 'main/css/news.css' %} rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с датой и поиском -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📰</span>
+                <span class="logo-text">Daily<span class="logo-highlight">News</span></span>
+            </div>
+            <div class="date-display">
+                <span class="date-number">18</span>
+                <div class="date-info">
+                    <span class="date-month">февраля 2026</span>
+                    <span class="date-day">среда</span>
+                </div>
+            </div>
+            <div class="search-box">
+                <input type="text" placeholder="Поиск новостей..." class="search-input">
+                <button class="search-btn">🔍</button>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <div class="main-content">
+            <!-- Левая колонка - Лента новостей (можно будет заменить на API) -->
+            <div class="news-feed">
+                <div class="section-header">
+                    <h2 class="section-title">📋 Лента новостей</h2>
+                    <div class="feed-controls">
+                        <button class="control-btn active">Все</button>
+                        <button class="control-btn">Важные</button>
+                        <button class="control-btn">Свежие</button>
+                    </div>
+                </div>
+
+                <!-- Главная новость -->
+                <article class="main-news">
+                    <div class="main-news-content">
+                        <span class="news-category breaking">СРОЧНО</span>
+                        <h3 class="main-news-title">Крупное событие произошло в мире технологий</h3>
+                        <p class="main-news-excerpt">Ведущие компании анонсировали революционную разработку, которая изменит представление о искусственном интеллекте...</p>
+                        <div class="news-meta">
+                            <span class="news-time">⏱️ 15 минут назад</span>
+                            <span class="news-source">📌 Источник: TechCrunch</span>
+                            <span class="news-views">👁️ 2.5K просмотров</span>
+                        </div>
+                    </div>
+                    <div class="main-news-image">
+                        <div class="image-placeholder">🌐</div>
+                    </div>
+                </article>
+
+                <!-- Сетка новостей (место для будущих новостей из API) -->
+                <div class="news-grid" id="news-grid">
+                    <!-- Новость 1 -->
+                    <article class="news-card">
+                        <div class="news-card-image">
+                            <div class="image-placeholder small">💻</div>
+                        </div>
+                        <div class="news-card-content">
+                            <span class="news-category tech">Технологии</span>
+                            <h4 class="news-card-title">Новый смартфон побил рекорды продаж</h4>
+                            <p class="news-card-excerpt">За первую неделю продано более миллиона устройств...</p>
+                            <div class="news-meta">
+                                <span class="news-time">⏱️ 2 часа назад</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Новость 2 -->
+                    <article class="news-card">
+                        <div class="news-card-image">
+                            <div class="image-placeholder small">🌍</div>
+                        </div>
+                        <div class="news-card-content">
+                            <span class="news-category world">В мире</span>
+                            <h4 class="news-card-title">Международный саммит завершился соглашением</h4>
+                            <p class="news-card-excerpt">Страны достигли договоренности по климатическим вопросам...</p>
+                            <div class="news-meta">
+                                <span class="news-time">⏱️ 5 часов назад</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Новость 3 -->
+                    <article class="news-card">
+                        <div class="news-card-image">
+                            <div class="image-placeholder small">🎨</div>
+                        </div>
+                        <div class="news-card-content">
+                            <span class="news-category culture">Культура</span>
+                            <h4 class="news-card-title">Выставка современного искусства открылась в Москве</h4>
+                            <p class="news-card-excerpt">Более 50 художников представляют свои работы...</p>
+                            <div class="news-meta">
+                                <span class="news-time">⏱️ 8 часов назад</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Новость 4 -->
+                    <article class="news-card">
+                        <div class="news-card-image">
+                            <div class="image-placeholder small">⚽</div>
+                        </div>
+                        <div class="news-card-content">
+                            <span class="news-category sports">Спорт</span>
+                            <h4 class="news-card-title">Финал чемпионата пройдет в эти выходные</h4>
+                            <p class="news-card-excerpt">Команды готовятся к решающему матчу сезона...</p>
+                            <div class="news-meta">
+                                <span class="news-time">⏱️ 11 часов назад</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Кнопка загрузки (для будущей подгрузки новостей) -->
+                <button class="load-more-btn" id="load-more">
+                    <span>Загрузить еще новости</span>
+                    <span class="load-more-icon">↓</span>
+                </button>
+            </div>
+
+            <!-- Правая колонка - Виджеты -->
+            <div class="sidebar">
+                <!-- Блок погоды (место для API погоды) -->
+                <div class="weather-widget" id="weather-widget">
+                    <div class="widget-header">
+                        <h3 class="widget-title">🌤️ Погода в Москве</h3>
+                        <span class="widget-update">обновлено 5 мин назад</span>
+                    </div>
+                    <div class="weather-main">
+                        <div class="weather-temp">-3°</div>
+                        <div class="weather-icon">☁️</div>
+                        <div class="weather-desc">облачно</div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="weather-detail">
+                            <span class="detail-label">Ветер</span>
+                            <span class="detail-value">5 м/с</span>
+                        </div>
+                        <div class="weather-detail">
+                            <span class="detail-label">Влажность</span>
+                            <span class="detail-value">78%</span>
+                        </div>
+                        <div class="weather-detail">
+                            <span class="detail-label">Давление</span>
+                            <span class="detail-value">745 мм</span>
+                        </div>
+                    </div>
+                    <!-- Место для будущего прогноза -->
+                    <div class="weather-forecast" id="weather-forecast">
+                        <div class="forecast-item">
+                            <span class="forecast-day">Чт</span>
+                            <span class="forecast-icon">☀️</span>
+                            <span class="forecast-temp">-2°</span>
+                        </div>
+                        <div class="forecast-item">
+                            <span class="forecast-day">Пт</span>
+                            <span class="forecast-icon">☁️</span>
+                            <span class="forecast-temp">-4°</span>
+                        </div>
+                        <div class="forecast-item">
+                            <span class="forecast-day">Сб</span>
+                            <span class="forecast-icon">🌨️</span>
+                            <span class="forecast-temp">-7°</span>
+                        </div>
+                        <div class="forecast-item">
+                            <span class="forecast-day">Вс</span>
+                            <span class="forecast-icon">☁️</span>
+                            <span class="forecast-temp">-5°</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Популярные новости (место для будущего контента) -->
+                <div class="popular-widget">
+                    <h3 class="widget-title">🔥 Популярное</h3>
+                    <div class="popular-list">
+                        <div class="popular-item">
+                            <span class="popular-rank">1</span>
+                            <div class="popular-content">
+                                <h4 class="popular-title">Ученые сделали неожиданное открытие</h4>
+                                <span class="popular-meta">12K просмотров</span>
+                            </div>
+                        </div>
+                        <div class="popular-item">
+                            <span class="popular-rank">2</span>
+                            <div class="popular-content">
+                                <h4 class="popular-title">Выход нового фильма собрал полные залы</h4>
+                                <span class="popular-meta">8.5K просмотров</span>
+                            </div>
+                        </div>
+                        <div class="popular-item">
+                            <span class="popular-rank">3</span>
+                            <div class="popular-content">
+                                <h4 class="popular-title">Цены на жилье показали неожиданный рост</h4>
+                                <span class="popular-meta">6.2K просмотров</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Рубрики -->
+                <div class="categories-widget">
+                    <h3 class="widget-title">📌 Рубрики</h3>
+                    <div class="categories-list">
+                        <a href="#" class="category-item">Все новости</a>
+                        <a href="#" class="category-item">Политика</a>
+                        <a href="#" class="category-item">Экономика</a>
+                        <a href="#" class="category-item">Технологии</a>
+                        <a href="#" class="category-item">Культура</a>
+                        <a href="#" class="category-item">Спорт</a>
+                        <a href="#" class="category-item">Наука</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Небольшой скрипт для демонстрации работы (можно заменить на реальный API) -->
+    <script>
+        // Пример того, как можно будет добавлять новости динамически
+        document.getElementById('load-more').addEventListener('click', function() {
+            alert('Здесь будет подгрузка новостей из API');
+            // Пример добавления новости:
+            // fetch('/api/news')
+            //   .then(response => response.json())
+            //   .then(data => addNewsToGrid(data));
+        });
+
+        // Пример обновления погоды (для будущей интеграции)
+        function updateWeather(data) {
+            // Здесь будет обновление данных погоды из API
+            console.log('Обновление погоды:', data);
+        }
+    </script>
+</body>
+</html>
